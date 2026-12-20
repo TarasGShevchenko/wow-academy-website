@@ -1,0 +1,75 @@
+@AGENTS.md
+
+# WOW Academy
+
+One-page lead site for the WOW Academy driving school in Kyiv (Instagram @wow.academy.kyiv, linked
+from the profile header). All user-facing copy is Ukrainian and addresses the reader informally
+("ти"), like the school's Instagram. Leads go to the owner's Telegram; there is no database.
+Architecture follows `../driving-website` (the owner's earlier driving-school site).
+
+## Current stage: design approval
+- `/` (`app/page.tsx`) is a temporary picker (noindex) for the client; `/v1`, `/v2`, `/v3` render
+  `DesignCream`, `DesignWine`, `DesignRoad`, plus the floating `DesignSwitcher`.
+- Once the client picks one: render that design from `app/page.tsx` with the real metadata, delete
+  `app/v*`, the other two `components/Design*`, `DesignSwitcher` and `designs` in `constants`,
+  and split the chosen design into `Section*` components (one folder each, like driving-website).
+- Content is placeholder: hours `ХХ` and prices `Х ХХХ` (only БАЗА = 10 hours is real), contacts
+  in `data/index.ts`, photos (`PhotoPlaceholder`), advantages 3–4. Course codes and descriptions
+  come from the old Google Site/Form and are real.
+
+## Stack
+- Next.js 16 (App Router) + React 19, TypeScript strict, pnpm
+- Tailwind CSS v4 via `@tailwindcss/postcss`, no `tailwind.config.*`: brand tokens are `@theme`
+  in `app/globals.css` (`cream`, `cream-50/100`, `sun`, `wine`, `wine-700/900`, `sky`,
+  `sky-100`, `cocoa`) and fonts (`font-sans` Montserrat, `font-display` Comfortaa,
+  `font-latin` Sora)
+- framer-motion, lucide-react, libphonenumber-js
+- Next 16 has breaking changes: check `node_modules/next/dist/docs/` before using an unfamiliar API
+
+## Architecture
+- SSG: every page is static (`dynamic = 'force-static'`); the only server code is
+  `app/api/telegram/route.ts`: POST `{ name, phone, course }` → Telegram Bot API (HTML, escaped).
+- `components/<Name>/<Name>.tsx` + `index.ts`, named exports, re-exported from
+  `components/index.ts`; shared pieces in `components/common/`.
+- `components/common/LeadForm` is the one form (name, phone with fixed +380 mask, course). Designs
+  pass a `LeadFormTheme` of classes; logic is in `utils/useLeadForm.ts`. Success shows a message in
+  place of the form (no thank-you page).
+- `context/LeadContext`: the selected course; `chooseCourse(code)` preselects it and scrolls to
+  `#form` (used by course cards and the course finder).
+- `data/index.ts` courses/advantages/steps/contacts, `types/index.ts`, `constants/index.ts`
+  (also imported by `next.config.ts`, so no `@/` imports there).
+- Logo: `components/common/Logo` (`Logo`, `LogoMark`, `currentColor`), paths traced from the brand
+  PNGs in `paths.ts`; the road is a hole, keep `fillRule="evenodd"`. Files: `public/logo/*.svg`,
+  `app/icon.png`, `app/apple-icon.png`, `public/img/og.png`.
+- SEO: `utils/seo.ts` (`getPageMetadata`, JSON-LD `DrivingSchool`), `app/sitemap.ts`, `app/robots.ts`.
+- Analytics: `components/Analytics` loads GA4 / Meta Pixel (`NEXT_PUBLIC_GA_ID`,
+  `NEXT_PUBLIC_META_PIXEL_ID`) only on `PRODUCTION_HOST`; `trackLead()` fires `generate_lead` /
+  `Lead` after a sent form.
+
+## Conventions
+- Prettier: no semicolons, single quotes, trailing commas `es5`, width 100, Tailwind class sorting
+  (`tailwindStylesheet` points at `app/globals.css` so brand classes sort too).
+- Import via `@/`. Client components only where needed (`'use client'`).
+- Sora has no Cyrillic: `font-latin` only for Latin text and digits (hours, prices).
+- Mobile first: almost all traffic comes from Instagram on phones. Inputs are `text-base` (16px) so
+  iOS doesn't zoom.
+- Motion: one load moment per page, plus motion that answers a tap (accordion, tabs, form).
+  `MotionProvider` applies `reducedMotion="user"`.
+
+## Constraints
+- Env (`.env.example`): `NEXT_PUBLIC_BASE_URL` (required at build), `NEXT_PUBLIC_INSTAGRAM_URL`,
+  `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
+- Never read, print or commit `.env.local`. Never move `TELEGRAM_*` into `NEXT_PUBLIC_` or client code.
+- `PRODUCTION_HOST` in `constants/index.ts` is `null` until the domain exists: every host then gets
+  `X-Robots-Tag: noindex` (`next.config.ts`) and analytics stay off. Set it when the domain is bought.
+- Branches: `feature/*` → PR → `stage` → PR → `master` (production). Merge commits only.
+
+## Commands
+- `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit` (after a build or `next dev`,
+  which generate route types such as `LayoutProps`), `pnpm exec prettier --write <files>`.
+- No tests. Verify with lint + type check + build, and look at UI changes at 390px and desktop.
+
+## Making changes
+- Keep diffs scoped; don't add dependencies without asking; match the patterns above.
+- Ask before deleting files, changing `next.config.ts`, env var names or the `/api/telegram` shape.
+- Don't commit or push unless asked.

@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+/* Brand palette (from the brand doc) + a few derived shades */
+@theme {
+  --color-cream: #efeab3;
+  --color-cream-50: #fbf8e6;
+  --color-cream-100: #f6f2cf;
+  --color-sun: #ffe38b;
+  --color-wine: #650722;
+  --color-wine-700: #4a0519;
+  --color-wine-900: #2a0610;
+  --color-sky: #9cd4fc;
+  --color-sky-100: #dff1fe;
+  --color-cocoa: #531809;
+}
+
+/* next/font variables, set on <html> in the layout. Sora has no Cyrillic: use font-latin only
+   for Latin text and digits (course codes, prices). */
+@theme inline {
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-comfortaa), var(--font-montserrat), sans-serif;
+  --font-latin: var(--font-sora), var(--font-montserrat), sans-serif;
+}
+
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply font-sans antialiased;
+}
+
+/* Sticky headers must not cover section titles on anchor jumps */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes road {
+  to {
+    background-position-x: -64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
