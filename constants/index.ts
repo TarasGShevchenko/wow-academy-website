@@ -1,6 +1,14 @@
 // Imported by next.config.ts too: keep this file free of `@/` imports
 
 export const SITE_NAME = 'WOW Academy'
+
+// Site origin for metadata, sitemap and JSON-LD (server side only). NEXT_PUBLIC_BASE_URL wins;
+// without it a Vercel build uses the project's production domain, a local build localhost.
+export const BASE_URL =
+  process.env.NEXT_PUBLIC_BASE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:3000')
 export const BRAND = 'wow.academy'
 
 export const INSTAGRAM_URL =

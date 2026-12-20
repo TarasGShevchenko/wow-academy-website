@@ -79,7 +79,8 @@ Visitors come from the Instagram profile link, so the site runs in Instagram's i
 
 ## Constraints
 
-- Env (`.env.example`): `NEXT_PUBLIC_BASE_URL` (required at build), `NEXT_PUBLIC_INSTAGRAM_URL`,
+- Env (`.env.example`): `NEXT_PUBLIC_BASE_URL` (optional: falls back to
+  Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, then localhost; see `BASE_URL` in `constants`), `NEXT_PUBLIC_INSTAGRAM_URL`,
   `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 - Never read, print or commit `.env.local`. Never move `TELEGRAM_*` into `NEXT_PUBLIC_` or client code.
 - `PRODUCTION_HOST` in `constants/index.ts` is `null` until the domain exists: every host then gets
