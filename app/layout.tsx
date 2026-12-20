@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Comfortaa, Montserrat, Sora } from 'next/font/google'
 
 import './globals.css'
-import { SITE_NAME } from '@/constants'
+import { BASE_URL, SITE_NAME } from '@/constants'
 import { LeadProvider } from '@/context'
 import { Analytics, MotionProvider } from '@/components'
 import { DEFAULT_DESCRIPTION, DEFAULT_TITLE, getStructuredData } from '@/utils'
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     'wow.academy',
   ],
   authors: [{ name: SITE_NAME }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_BASE_URL!),
+  metadataBase: new URL(BASE_URL),
   robots: {
     index: true,
     follow: true,
