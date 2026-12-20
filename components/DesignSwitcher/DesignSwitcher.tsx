@@ -22,7 +22,7 @@ export function DesignSwitcher() {
   return (
     <nav
       aria-label="Варіанти дизайну"
-      className="fixed bottom-3 left-3 z-[60] flex items-center gap-1 rounded-full bg-black/80 p-1 shadow-xl backdrop-blur"
+      className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 z-[60] flex items-center gap-1 rounded-full bg-black/80 p-1 shadow-xl backdrop-blur"
     >
       <button
         type="button"
@@ -36,7 +36,11 @@ export function DesignSwitcher() {
         ) : (
           <>
             <LayoutGrid className="size-4" />
-            {current >= 0 && <span>{current + 1}/3</span>}
+            {current >= 0 && (
+              <span>
+                {current + 1}/{designs.length}
+              </span>
+            )}
           </>
         )}
       </button>

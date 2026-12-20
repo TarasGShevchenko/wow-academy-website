@@ -18,13 +18,15 @@ export default function Home() {
     <main className="min-h-screen bg-wine-900 px-5 py-14 text-cream sm:py-20">
       <div className="mx-auto max-w-5xl">
         <Logo className="h-14 w-auto text-cream" />
-        <h1 className="mt-12 font-display text-4xl font-bold sm:text-5xl">Три варіанти дизайну</h1>
+        <h1 className="mt-12 font-display text-4xl font-bold sm:text-5xl">
+          Шість варіантів дизайну
+        </h1>
         <p className="mt-4 max-w-xl text-lg text-cream/75">
           Відкрий кожен на телефоні та поклацай: курси, форма заявки, анімації вже працюють. Фото,
-          ціни й контакти поки умовні. Перемикатися між варіантами можна кнопками 1, 2, 3 зліва.
+          ціни й контакти поки умовні. Перемикатися між варіантами можна кнопкою внизу зліва.
         </p>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {designs.map((design, index) => (
             <li key={design.href}>
               <Link

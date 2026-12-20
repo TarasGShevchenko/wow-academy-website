@@ -8,7 +8,7 @@ import { INSTAGRAM_URL, SECTION_IDS } from '@/constants'
 import { advantages, contacts, courses, steps } from '@/data'
 import { useLead } from '@/context'
 import { scrollToSection } from '@/utils'
-import { InstagramIcon, LeadForm, LeadFormTheme, Logo } from '@/components/common'
+import { ExternalLink, InstagramIcon, LeadForm, LeadFormTheme, Logo } from '@/components/common'
 
 import { CourseFinder } from './CourseFinder'
 
@@ -46,7 +46,7 @@ export function DesignRoad() {
   const active = courses.find((course) => course.code === activeCode) ?? courses[0]
 
   return (
-    <div className="min-h-screen bg-sky-100 text-cocoa">
+    <div data-design="road" className="min-h-screen bg-sky-100 text-cocoa">
       {/* HEADER */}
       <header className="sticky top-0 z-50 bg-sky/90 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -54,15 +54,13 @@ export function DesignRoad() {
             <Logo className="h-9 w-auto text-cocoa" title="wow.academy — на початок" />
           </a>
           <div className="flex items-center gap-2">
-            <a
+            <ExternalLink
               href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               aria-label="Instagram"
               className="flex size-10 items-center justify-center rounded-full text-cocoa hover:bg-cocoa/10"
             >
               <InstagramIcon className="size-5" />
-            </a>
+            </ExternalLink>
             <button
               type="button"
               onClick={() => scrollToSection(SECTION_IDS.form)}
@@ -245,15 +243,10 @@ export function DesignRoad() {
               <Phone className="size-4" />
               {contacts.phone}
             </a>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 hover:text-cream"
-            >
+            <ExternalLink href={INSTAGRAM_URL} className="flex items-center gap-2 hover:text-cream">
               <InstagramIcon className="size-4" />
               @wow.academy.kyiv
-            </a>
+            </ExternalLink>
             <p>
               {contacts.city}, © {new Date().getFullYear()}
             </p>

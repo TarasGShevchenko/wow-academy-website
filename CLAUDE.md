@@ -9,10 +9,11 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
 
 ## Current stage: design approval
 
-- `/` (`app/page.tsx`) is a temporary picker (noindex) for the client; `/v1`, `/v2`, `/v3` render
-  `DesignCream`, `DesignWine`, `DesignRoad`, plus the floating `DesignSwitcher`.
+- `/` (`app/page.tsx`) is a temporary picker (noindex) for the client; `/v1`–`/v6` render
+  `DesignCream`, `DesignWine`, `DesignRoad`, `DesignLicense`, `DesignStories`, `DesignTicket`, plus
+  the floating `DesignSwitcher`.
 - Once the client picks one: render that design from `app/page.tsx` with the real metadata, delete
-  `app/v*`, the other two `components/Design*`, `DesignSwitcher` and `designs` in `constants`,
+  `app/v*`, the other `components/Design*`, `DesignSwitcher` and `designs` in `constants`,
   and split the chosen design into `Section*` components (one folder each, like driving-website).
 - Content is placeholder: hours `ХХ` and prices `Х ХХХ` (only БАЗА = 10 hours is real), contacts
   in `data/index.ts`, photos (`PhotoPlaceholder`), advantages 3–4. Course codes and descriptions
@@ -49,6 +50,20 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
   `NEXT_PUBLIC_META_PIXEL_ID`) only on `PRODUCTION_HOST`; `trackLead()` fires `generate_lead` /
   `Lead` after a sent form.
 
+## Instagram in-app browser
+
+Visitors come from the Instagram profile link, so the site runs in Instagram's in-app browser
+(WKWebView on iOS, Android WebView), with its own top and bottom bars: about 390×660 visible.
+
+- Check first screens at that size: the main button or the form must be visible without scrolling.
+- Full-height blocks use `svh`, not `vh`. Fixed bottom bars pad with `env(safe-area-inset-bottom)`
+  (`viewportFit: 'cover'` in the layout).
+- External links go through `ExternalLink`: a new tab outside, same tab inside the app (new tabs are
+  unreliable there; instagram.com and `ig.me` links hand over to the app). "Write us" uses
+  `INSTAGRAM_DM_URL` (opens Direct).
+- `text-size-adjust: 100%` stops Android from inflating text; each design sets the `<html>`
+  background (`data-design` + `:has` in `globals.css`) so iOS overscroll doesn't flash white.
+
 ## Conventions
 
 - Prettier: no semicolons, single quotes, trailing commas `es5`, width 100, Tailwind class sorting
@@ -57,6 +72,8 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
 - Sora has no Cyrillic: `font-latin` only for Latin text and digits (hours, prices).
 - Mobile first: almost all traffic comes from Instagram on phones. Inputs are `text-base` (16px) so
   iOS doesn't zoom.
+- Global CSS that utilities must be able to override goes in `@layer base` (unlayered CSS beats
+  every Tailwind utility).
 - Motion: one load moment per page, plus motion that answers a tap (accordion, tabs, form).
   `MotionProvider` applies `reducedMotion="user"`.
 

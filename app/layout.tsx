@@ -59,6 +59,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#650722',
+  // Lets env(safe-area-inset-*) work, so fixed bottom bars clear the iPhone home indicator
+  viewportFit: 'cover',
 }
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

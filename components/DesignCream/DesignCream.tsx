@@ -3,11 +3,18 @@
 import { motion } from 'framer-motion'
 import { Check, Phone } from 'lucide-react'
 
-import { INSTAGRAM_URL, SECTION_IDS } from '@/constants'
+import { INSTAGRAM_DM_URL, INSTAGRAM_URL, SECTION_IDS } from '@/constants'
 import { advantages, contacts, courses, steps } from '@/data'
 import { useLead } from '@/context'
 import { scrollToSection } from '@/utils'
-import { InstagramIcon, LeadForm, LeadFormTheme, Logo, LogoMark } from '@/components/common'
+import {
+  ExternalLink,
+  InstagramIcon,
+  LeadForm,
+  LeadFormTheme,
+  Logo,
+  LogoMark,
+} from '@/components/common'
 
 // Option 1, "Кремовий": light and soft. The one loud element is the huge logo mark in the hero;
 // courses swipe sideways like Instagram stories.
@@ -40,7 +47,7 @@ export function DesignCream() {
   const { chooseCourse } = useLead()
 
   return (
-    <div className="min-h-screen bg-cream-50 text-cocoa">
+    <div data-design="cream" className="min-h-screen bg-cream-50 text-cocoa">
       {/* HEADER */}
       <header className="sticky top-0 z-50 border-b border-wine/10 bg-cream-50/85 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -48,15 +55,13 @@ export function DesignCream() {
             <Logo className="h-9 w-auto text-wine" title="wow.academy — на початок" />
           </a>
           <div className="flex items-center gap-2">
-            <a
+            <ExternalLink
               href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               aria-label="Instagram"
               className="flex size-10 items-center justify-center rounded-full text-wine transition-colors hover:bg-wine/10"
             >
               <InstagramIcon className="size-5" />
-            </a>
+            </ExternalLink>
             <button
               type="button"
               onClick={() => scrollToSection(SECTION_IDS.form)}
@@ -232,15 +237,13 @@ export function DesignCream() {
             <p className="mt-4 max-w-sm text-cream/80">
               Розповімо про курси, відповімо на питання і підберемо зручний час першого заняття.
             </p>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+            <ExternalLink
+              href={INSTAGRAM_DM_URL}
               className="mt-8 inline-flex items-center gap-2 font-semibold text-sun underline-offset-4 hover:underline"
             >
               <InstagramIcon className="size-5" />
-              Або напиши нам в Instagram
-            </a>
+              Або напиши нам у Direct
+            </ExternalLink>
           </div>
           <LeadForm theme={formTheme} />
         </div>

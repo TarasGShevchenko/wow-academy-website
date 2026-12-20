@@ -31,6 +31,8 @@ interface LeadFormProps {
   theme: LeadFormTheme
   courseStyle?: 'chips' | 'select'
   submitLabel?: string
+  // Called with the name as it is typed ('' after a reset), e.g. to mirror it elsewhere
+  onNameChange?: (name: string) => void
 }
 
 const COURSE_OPTIONS = [...courses.map((course) => course.code), OTHER_COURSE]
@@ -41,6 +43,7 @@ export function LeadForm({
   theme,
   courseStyle = 'chips',
   submitLabel = 'Залишити заявку',
+  onNameChange,
 }: LeadFormProps) {
   const {
     formData,
@@ -81,7 +84,10 @@ export function LeadForm({
           </p>
           <button
             type="button"
-            onClick={reset}
+            onClick={() => {
+              reset()
+              onNameChange?.('')
+            }}
             className={`mt-6 cursor-pointer text-sm font-semibold underline underline-offset-4 ${theme.successButton}`}
           >
             Надіслати ще одну заявку
@@ -107,7 +113,10 @@ export function LeadForm({
               name="name"
               autoComplete="given-name"
               value={formData.name}
-              onChange={handleChange}
+              onChange={(e) => {
+                handleChange(e)
+                onNameChange?.(e.target.value)
+              }}
               placeholder="Імʼя"
               aria-invalid={!!errors.name}
               className={`w-full text-base transition-all outline-none ${theme.input} ${errors.name ? theme.inputError : ''}`}

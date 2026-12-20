@@ -8,7 +8,14 @@ import { INSTAGRAM_URL, SECTION_IDS } from '@/constants'
 import { advantages, contacts, courses, steps } from '@/data'
 import { useLead } from '@/context'
 import { scrollToSection } from '@/utils'
-import { InstagramIcon, LeadForm, LeadFormTheme, Logo, PhotoPlaceholder } from '@/components/common'
+import {
+  ExternalLink,
+  InstagramIcon,
+  LeadForm,
+  LeadFormTheme,
+  Logo,
+  PhotoPlaceholder,
+} from '@/components/common'
 
 // Option 2, "Бордо": dark and premium. The loud element is type: course codes set huge in a
 // list that opens like an accordion. On phones a sticky button keeps the form one tap away.
@@ -42,7 +49,7 @@ export function DesignWine() {
   const showStickyCta = !heroInView && !formInView
 
   return (
-    <div className="min-h-screen bg-wine-900 text-cream">
+    <div data-design="wine" className="min-h-screen bg-wine-900 text-cream">
       {/* HEADER */}
       <header className="fixed top-0 z-50 w-full bg-wine-900/70 backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -57,15 +64,13 @@ export function DesignWine() {
             >
               Курси
             </button>
-            <a
+            <ExternalLink
               href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
               aria-label="Instagram"
               className="flex size-10 items-center justify-center rounded-full text-cream/80 hover:text-cream"
             >
               <InstagramIcon className="size-5" />
-            </a>
+            </ExternalLink>
             <button
               type="button"
               onClick={() => scrollToSection(SECTION_IDS.form)}
@@ -82,7 +87,7 @@ export function DesignWine() {
         <div className="absolute inset-0">
           <PhotoPlaceholder
             label="Фото: інструктор і авто школи"
-            className="h-full bg-wine pb-[45vh] text-cream"
+            className="h-full justify-start! bg-wine pt-[4.5rem] text-cream"
           />
         </div>
         <div className="absolute inset-0 bg-gradient-to-t from-wine-900 via-wine-900/80 to-transparent" />
@@ -274,15 +279,10 @@ export function DesignWine() {
             <Phone className="size-4" />
             {contacts.phone}
           </a>
-          <a
-            href={INSTAGRAM_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-2 hover:text-cream"
-          >
+          <ExternalLink href={INSTAGRAM_URL} className="flex items-center gap-2 hover:text-cream">
             <InstagramIcon className="size-4" />
             @wow.academy.kyiv
-          </a>
+          </ExternalLink>
           <p>
             {contacts.city}, © {new Date().getFullYear()}
           </p>
@@ -297,7 +297,7 @@ export function DesignWine() {
             animate={{ y: 0 }}
             exit={{ y: 100 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-x-0 bottom-0 z-40 p-3 pl-[7.5rem] sm:hidden"
+            className="fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[7.5rem] sm:hidden"
           >
             <button
               type="button"
