@@ -8,6 +8,7 @@ from the profile header). All user-facing copy is Ukrainian and addresses the re
 Architecture follows `../driving-website` (the owner's earlier driving-school site).
 
 ## Current stage: design approval
+
 - `/` (`app/page.tsx`) is a temporary picker (noindex) for the client; `/v1`, `/v2`, `/v3` render
   `DesignCream`, `DesignWine`, `DesignRoad`, plus the floating `DesignSwitcher`.
 - Once the client picks one: render that design from `app/page.tsx` with the real metadata, delete
@@ -18,6 +19,7 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
   come from the old Google Site/Form and are real.
 
 ## Stack
+
 - Next.js 16 (App Router) + React 19, TypeScript strict, pnpm
 - Tailwind CSS v4 via `@tailwindcss/postcss`, no `tailwind.config.*`: brand tokens are `@theme`
   in `app/globals.css` (`cream`, `cream-50/100`, `sun`, `wine`, `wine-700/900`, `sky`,
@@ -27,6 +29,7 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
 - Next 16 has breaking changes: check `node_modules/next/dist/docs/` before using an unfamiliar API
 
 ## Architecture
+
 - SSG: every page is static (`dynamic = 'force-static'`); the only server code is
   `app/api/telegram/route.ts`: POST `{ name, phone, course }` → Telegram Bot API (HTML, escaped).
 - `components/<Name>/<Name>.tsx` + `index.ts`, named exports, re-exported from
@@ -47,6 +50,7 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
   `Lead` after a sent form.
 
 ## Conventions
+
 - Prettier: no semicolons, single quotes, trailing commas `es5`, width 100, Tailwind class sorting
   (`tailwindStylesheet` points at `app/globals.css` so brand classes sort too).
 - Import via `@/`. Client components only where needed (`'use client'`).
@@ -57,6 +61,7 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
   `MotionProvider` applies `reducedMotion="user"`.
 
 ## Constraints
+
 - Env (`.env.example`): `NEXT_PUBLIC_BASE_URL` (required at build), `NEXT_PUBLIC_INSTAGRAM_URL`,
   `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 - Never read, print or commit `.env.local`. Never move `TELEGRAM_*` into `NEXT_PUBLIC_` or client code.
@@ -65,11 +70,13 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
 - Branches: `feature/*` → PR → `stage` → PR → `master` (production). Merge commits only.
 
 ## Commands
+
 - `pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm exec tsc --noEmit` (after a build or `next dev`,
   which generate route types such as `LayoutProps`), `pnpm exec prettier --write <files>`.
 - No tests. Verify with lint + type check + build, and look at UI changes at 390px and desktop.
 
 ## Making changes
+
 - Keep diffs scoped; don't add dependencies without asking; match the patterns above.
 - Ask before deleting files, changing `next.config.ts`, env var names or the `/api/telegram` shape.
 - Don't commit or push unless asked.
