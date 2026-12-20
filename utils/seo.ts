@@ -1,9 +1,7 @@
 import type { Metadata } from 'next'
 
-import { SITE_NAME } from '@/constants'
+import { BASE_URL, SITE_NAME } from '@/constants'
 import { courses } from '@/data'
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL
 
 export const DEFAULT_TITLE = 'WOW Academy — курси водіння в Києві'
 export const DEFAULT_DESCRIPTION =
