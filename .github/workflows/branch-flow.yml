@@ -1,0 +1,27 @@
+# master (production) accepts pull requests from stage only: feature/* → stage → master.
+# Required by the "master only from stage" ruleset, so a PR from any other branch can't merge.
+name: Branch flow
+
+on:
+  pull_request:
+    branches: [master]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  master-from-stage:
+    name: master accepts PRs from stage only
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the source branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REF" != "stage" ] || [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "::error::PRs into master must come from stage, this one is from '$HEAD_REF'. Merge it into stage first."
+            exit 1
+          fi
+          echo "stage → master: OK"

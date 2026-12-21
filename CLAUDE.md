@@ -7,14 +7,16 @@ from the profile header). All user-facing copy is Ukrainian and addresses the re
 ("ти"), like the school's Instagram. Leads go to the owner's Telegram; there is no database.
 Architecture follows `../driving-website` (the owner's earlier driving-school site).
 
-## Current stage: design approval
+## Current stage: design 4 chosen
 
-- `/` (`app/page.tsx`) is a temporary picker (noindex) for the client; `/v1`–`/v6` render
-  `DesignCream`, `DesignWine`, `DesignRoad`, `DesignLicense`, `DesignStories`, `DesignTicket`, plus
-  the floating `DesignSwitcher`.
-- Once the client picks one: render that design from `app/page.tsx` with the real metadata, delete
-  `app/v*`, the other `components/Design*`, `DesignSwitcher` and `designs` in `constants`,
-  and split the chosen design into `Section*` components (one folder each, like driving-website).
+- The client chose variant 4: `/` (`app/page.tsx`) renders `DesignLicense` with the real metadata.
+- The drafts stay for reference under `/drafts` (picker) and `/drafts/v1`–`/drafts/v6`
+  (`DesignCream`, `DesignWine`, `DesignRoad`, `DesignLicense`, `DesignStories`, `DesignTicket`, plus
+  the floating `DesignSwitcher`). `app/drafts/layout.tsx` makes them noindex and 404 in production
+  (`VERCEL_ENV === 'production'`), so they open only on staging, previews and locally.
+- Later: delete `app/drafts`, the other `components/Design*`, `DesignSwitcher` and `designs` in
+  `constants`, and split `DesignLicense` into `Section*` components (one folder each, like
+  driving-website).
 - Content is placeholder: hours `ХХ` and prices `Х ХХХ` (only БАЗА = 10 hours is real), contacts
   in `data/index.ts`, photos (`PhotoPlaceholder`), advantages 3–4. Course codes and descriptions
   come from the old Google Site/Form and are real.
@@ -79,13 +81,18 @@ Visitors come from the Instagram profile link, so the site runs in Instagram's i
 
 ## Constraints
 
-- Env (`.env.example`): `NEXT_PUBLIC_BASE_URL` (optional: falls back to
-  Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, then localhost; see `BASE_URL` in `constants`), `NEXT_PUBLIC_INSTAGRAM_URL`,
+- Env (`.env.example`): `NEXT_PUBLIC_BASE_URL` (set in Vercel per environment:
+  `https://wow-academy.com.ua` for production, `https://staging.wow-academy.com.ua` for preview;
+  localhost without it), `NEXT_PUBLIC_INSTAGRAM_URL`,
   `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 - Never read, print or commit `.env.local`. Never move `TELEGRAM_*` into `NEXT_PUBLIC_` or client code.
-- `PRODUCTION_HOST` in `constants/index.ts` is `null` until the domain exists: every host then gets
-  `X-Robots-Tag: noindex` (`next.config.ts`) and analytics stay off. Set it when the domain is bought.
-- Branches: `feature/*` → PR → `stage` → PR → `master` (production). Merge commits only.
+- `PRODUCTION_HOST` in `constants/index.ts` is `wow-academy.com.ua`: only it (and `www.`) may be
+  indexed and runs analytics; every other host (`*.vercel.app`, previews, localhost) gets
+  `X-Robots-Tag: noindex` (`next.config.ts`). Staging is https://staging.wow-academy.com.ua.
+- Branches: `feature/*` → PR → `stage` (Vercel Preview, https://staging.wow-academy.com.ua) → PR → `master` (production,
+  https://wow-academy.com.ua). Merge commits only, merged branches are deleted. GitHub
+  rulesets: "protected branches" (`master`, `stage`: PR only, no force-push or deletion) and
+  "master only from stage" (requires the `.github/workflows/branch-flow.yml` check).
 
 ## Commands
 
