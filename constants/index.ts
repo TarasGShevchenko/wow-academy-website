@@ -17,9 +17,9 @@ export const INSTAGRAM_URL =
 // Opens a Direct chat with the school in the Instagram app
 export const INSTAGRAM_DM_URL = 'https://ig.me/m/wow.academy.kyiv'
 
-// The real domain, without protocol or www, e.g. 'wowacademy.com.ua'. Until it is set every host
-// (localhost, *.vercel.app) gets `X-Robots-Tag: noindex` and analytics stay off.
-export const PRODUCTION_HOST: string | null = null
+// The real domain, without protocol or www. Only it (and www.) may be indexed; every other host
+// (localhost, *.vercel.app, previews) gets `X-Robots-Tag: noindex` and analytics stay off there.
+export const PRODUCTION_HOST: string | null = 'wow-academy.com.ua'
 
 export const SECTION_IDS = {
   courses: 'courses',

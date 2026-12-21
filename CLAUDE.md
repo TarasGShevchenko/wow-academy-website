@@ -83,10 +83,11 @@ Visitors come from the Instagram profile link, so the site runs in Instagram's i
   Vercel's `VERCEL_PROJECT_PRODUCTION_URL`, then localhost; see `BASE_URL` in `constants`), `NEXT_PUBLIC_INSTAGRAM_URL`,
   `NEXT_PUBLIC_GA_ID`, `NEXT_PUBLIC_META_PIXEL_ID`, `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`.
 - Never read, print or commit `.env.local`. Never move `TELEGRAM_*` into `NEXT_PUBLIC_` or client code.
-- `PRODUCTION_HOST` in `constants/index.ts` is `null` until the domain exists: every host then gets
-  `X-Robots-Tag: noindex` (`next.config.ts`) and analytics stay off. Set it when the domain is bought.
+- `PRODUCTION_HOST` in `constants/index.ts` is `wow-academy.com.ua`: only it (and `www.`) may be
+  indexed and runs analytics; every other host (`*.vercel.app`, previews, localhost) gets
+  `X-Robots-Tag: noindex` (`next.config.ts`). `BASE_URL` follows Vercel's production domain.
 - Branches: `feature/*` → PR → `stage` (Vercel Preview) → PR → `master` (production,
-  https://wow-academy-website.vercel.app). Merge commits only, merged branches are deleted. GitHub
+  https://wow-academy.com.ua). Merge commits only, merged branches are deleted. GitHub
   rulesets: "protected branches" (`master`, `stage`: PR only, no force-push or deletion) and
   "master only from stage" (requires the `.github/workflows/branch-flow.yml` check).
 
