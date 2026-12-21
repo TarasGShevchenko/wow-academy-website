@@ -2,54 +2,57 @@ import { CalendarClock, Car, Fuel, UserRoundCheck } from 'lucide-react'
 
 import { AdvantageType, CourseType, StepType } from '@/types'
 
-// PLACEHOLDERS: hours ('ХХ') and prices ('Х ХХХ') are not known yet, only БАЗА = 10 hours.
-// Codes and descriptions come from the old Google Site and Form.
-const BASE_FEATURES = ['Всі витратні матеріали', 'Подача авто до тебе']
+// Hours and prices from the client (2026-12-21). Codes come from the old Google Form.
+// Features every course has; design 4 shows only the ones beyond these.
+export const COMMON_FEATURES = ['Всі витратні матеріали', 'Подача авто до тебе']
 
 export const courses: CourseType[] = [
   {
     code: 'FULL',
-    title: 'Повний курс водіння',
+    title: 'Повний курс з реєстрацією',
     description: 'Від першого заняття до посвідчення: навчання водінню разом з реєстрацією.',
-    hours: 'ХХ',
-    price: 'Х ХХХ',
-    features: ['Реєстрація включена', ...BASE_FEATURES],
+    hours: '40',
+    price: '42 000',
+    features: ['Теорія офлайн або онлайн', ...COMMON_FEATURES],
   },
   {
     code: 'STANDARD',
     title: 'Впевнена їзда по місту',
     description: 'Водіння для тих, хто хоче спокійно і впевнено їздити в міському трафіку.',
-    hours: 'ХХ',
-    price: 'Х ХХХ',
-    features: BASE_FEATURES,
+    hours: '20',
+    price: '20 000',
+    features: COMMON_FEATURES,
   },
   {
     code: 'БАЗА',
     title: 'Відпрацювання навичок',
     description: 'Водіння для відпрацювання базових навичок керування авто.',
     hours: '10',
-    price: 'Х ХХХ',
-    features: BASE_FEATURES,
+    price: '11 000',
+    features: COMMON_FEATURES,
   },
   {
     code: 'МАРШРУТИ ТСЦ',
     title: 'Підготовка до іспиту',
     description:
-      'Водіння екзаменаційними маршрутами з розбором і поясненням усіх ключових моментів.',
-    hours: 'ХХ',
-    price: 'Х ХХХ',
-    features: BASE_FEATURES,
+      'Водіння екзаменаційними маршрутами з поясненнями та розбором усіх ключових моментів для успішного складання іспиту.',
+    hours: '8',
+    price: '9 600',
+    features: COMMON_FEATURES,
   },
   {
     code: 'ПАРКОВКА',
     title: 'Всі види паркування',
     description:
       'Паралельне, перпендикулярне, заднім ходом: відпрацьовуємо кожен вид до автоматизму.',
-    hours: 'ХХ',
-    price: 'Х ХХХ',
-    features: BASE_FEATURES,
+    hours: '6',
+    price: '7 200',
+    features: COMMON_FEATURES,
   },
 ]
+
+// A single lesson outside the courses; leads pick OTHER_COURSE in the form
+export const HOUR_PRICE = '1 200'
 
 // PLACEHOLDERS except the first two, which are on the old site
 export const advantages: AdvantageType[] = [
