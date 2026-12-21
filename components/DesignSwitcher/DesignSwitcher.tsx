@@ -8,7 +8,7 @@ import { LayoutGrid, X } from 'lucide-react'
 
 import { designs } from '@/constants'
 
-// Floating button for the client to flip between the design drafts. Delete with app/v*.
+// Floating button to flip between the design drafts. Delete with app/drafts.
 export function DesignSwitcher() {
   const pathname = usePathname()
   const [isOpen, setIsOpen] = useState(false)
@@ -66,7 +66,7 @@ export function DesignSwitcher() {
               </Link>
             ))}
             <Link
-              href="/"
+              href="/drafts"
               aria-label="Всі варіанти"
               className={`${linkClass(false)} w-auto px-3 whitespace-nowrap`}
             >

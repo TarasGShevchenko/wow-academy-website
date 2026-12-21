@@ -5,8 +5,8 @@ import { getPageMetadata } from '@/utils'
 
 export const dynamic = 'force-static'
 
-// Design draft 4. Once the client picks one, its component moves to app/page.tsx.
-export const metadata: Metadata = getPageMetadata({ path: '/v4' })
+// Design draft 4. Kept for reference; 404 in production (see app/drafts/layout.tsx).
+export const metadata: Metadata = getPageMetadata({ path: '/drafts/v4' })
 
 export default function DesignPage4() {
   return (
