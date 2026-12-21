@@ -17,9 +17,8 @@ Architecture follows `../driving-website` (the owner's earlier driving-school si
 - Later: delete `app/drafts`, the other `components/Design*`, `DesignSwitcher` and `designs` in
   `constants`, and split `DesignLicense` into `Section*` components (one folder each, like
   driving-website).
-- Content is placeholder: hours `ХХ` and prices `Х ХХХ` (only БАЗА = 10 hours is real), contacts
-  in `data/index.ts`, photos (`PhotoPlaceholder`), advantages 3–4. Course codes and descriptions
-  come from the old Google Site/Form and are real.
+- Real: course codes, hours and prices (`courses`, `HOUR_PRICE` in `data/index.ts`). Still
+  placeholder: contacts, photos (`PhotoPlaceholder`), advantages 3–4.
 
 ## Stack
 

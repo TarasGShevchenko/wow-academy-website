@@ -5,7 +5,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronRight, Phone, UserRound } from 'lucide-react'
 
 import { INSTAGRAM_DM_URL, INSTAGRAM_URL, SECTION_IDS } from '@/constants'
-import { advantages, contacts, courses, steps } from '@/data'
+import { advantages, COMMON_FEATURES, contacts, courses, HOUR_PRICE, steps } from '@/data'
 import { useLead } from '@/context'
 import {
   ExternalLink,
@@ -170,7 +170,17 @@ export function DesignLicense() {
                     {item.price} <span className="font-sans text-sm text-cocoa/60">грн</span>
                   </span>
                   <span className="text-sm text-cocoa/75 sm:order-2 sm:text-base">
-                    {item.title}, <span className="font-latin">{item.hours}</span> год
+                    {item.title},{' '}
+                    <span className="whitespace-nowrap">
+                      <span className="font-latin">{item.hours}</span> год
+                    </span>
+                    {item.features
+                      .filter((feature) => !COMMON_FEATURES.includes(feature))
+                      .map((feature) => (
+                        <span key={feature} className="block text-cocoa/60">
+                          {feature}
+                        </span>
+                      ))}
                   </span>
                   <span className="flex items-center justify-end gap-1 text-sm font-semibold text-wine sm:order-4">
                     {course === item.code ? 'Обрано' : 'Обрати'}
@@ -180,6 +190,10 @@ export function DesignLicense() {
               </li>
             ))}
           </ul>
+          <p className="mt-4 text-cocoa/75">
+            Потрібно лише кілька занять? Окрема година водіння:{' '}
+            <span className="font-latin font-semibold text-cocoa">{HOUR_PRICE}</span> грн.
+          </p>
         </div>
       </section>
 
