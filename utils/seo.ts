@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { BASE_URL, SITE_NAME } from '@/constants'
-import { courses } from '@/data'
+import { contacts, courses } from '@/data'
 
 export const DEFAULT_TITLE = 'WOW Academy — курси водіння в Києві'
 export const DEFAULT_DESCRIPTION =
@@ -33,7 +33,7 @@ export const getPageMetadata = ({
   twitter: { card: 'summary_large_image', title, description },
 })
 
-// JSON-LD for Google's local results. Phone and address are added once they are known.
+// JSON-LD for Google's local results. The address is added once it is known.
 export const getStructuredData = () => {
   const instagramUrl = process.env.NEXT_PUBLIC_INSTAGRAM_URL
 
@@ -48,6 +48,7 @@ export const getStructuredData = () => {
         logo: `${BASE_URL}/icon.png`,
         image: `${BASE_URL}/img/og.png`,
         description: DEFAULT_DESCRIPTION,
+        telephone: contacts.phoneE164,
         areaServed: { '@type': 'City', name: 'Київ' },
         sameAs: instagramUrl ? [instagramUrl] : [],
         hasOfferCatalog: {

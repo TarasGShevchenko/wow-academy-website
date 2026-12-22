@@ -85,9 +85,10 @@ export const steps: StepType[] = [
   { title: 'Їдь впевнено', text: 'Проходиш курс і їздиш так, що кажуть: WOW.' },
 ]
 
-// PLACEHOLDERS: real contacts come later
+// Phone from the client (2026-12-22)
 export const contacts = {
-  phone: '+380 XX XXX XX XX',
-  phoneHref: null as string | null,
+  phone: '+380 98 702 03 22',
+  phoneHref: 'tel:+380987020322' as string | null,
+  phoneE164: '+380987020322',
   city: 'Київ',
 }
